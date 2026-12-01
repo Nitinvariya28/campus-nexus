@@ -93,20 +93,7 @@ Universities often manage student academic records, alumni career trajectories, 
 
 ## System Architecture
 
-```
-+-----------------------+         HTTPS / JSON (JWT Bearer)        +-----------------------------+
-|  React 18 + Vite SPA  | ---------------------------------------> |   Django 5 + DRF Backend    |
-|  (Tailwind, Recharts) | <--------------------------------------- |   (15 Apps, Gunicorn)       |
-+-----------------------+                                          +--------------+--------------+
-                                                                                  |
-                         +--------------------------------------------------------+-------------------------+
-                         |                                                        |                         |
-                         v                                                        v                         v
-            +-------------------------+                             +--------------------------+  +--------------------+
-            |   MySQL / TiDB Cloud    |                             |   Qdrant Vector Store    |  |   External LLM     |
-            |   (36 Relational Tables)|                             |   (4 Collections, 384-d) |  | Gemini/Groq/HF API |
-            +-------------------------+                             +--------------------------+  +--------------------+
-```
+![AlumiBridge System Architecture](docs/images/system-architecture.jpg)
 
 ---
 
@@ -240,6 +227,8 @@ All endpoints are rooted under `/api/` (plus `/admin/` for Django Admin). Authen
 ## AI Module Architecture
 
 The `apps.ai_module` package implements three core pipelines backed by `sentence-transformers/all-MiniLM-L6-v2` (384 dimensions) and Qdrant cosine similarity collections.
+
+![AlumiBridge AI and Vector Pipelines](docs/images/ai-pipelines.jpg)
 
 ### 1. Vector Collections and Live Sync
 
