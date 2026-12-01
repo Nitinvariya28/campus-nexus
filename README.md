@@ -295,8 +295,8 @@ Key routes defined in `frontend/src/routes/AppRoutes.jsx`:
 ### Step 1: Clone the Repository
 
 ```bash
-git clone <repository-url>
-cd <repository-folder>
+git clone https://github.com/Nitinvariya28/campus-nexus/
+cd campus-nexus
 ```
 
 ### Step 2: Configure the Backend Environment
